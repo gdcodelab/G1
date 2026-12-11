@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My Git Notes</title>
+<meta name="claude:search" content="A notebook-style Git cheat sheet. It lists basic Git commands in the order you use them: check version, move into a folder, configure, clone, status, add, commit and push. Each command has a copy button. Looks like blue-lined school paper.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fdfdfb; --line:#cfe0f1; --ink:#1f3a8a; --text:#22262e; --muted:#5b6475;
+  --margin:#e4572e; --code-bg:#eef4fb; --code-text:#14213d;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#171b24; --line:#2a3550; --ink:#9db8ff; --text:#e6e9f0; --muted:#98a2b8;
+    --margin:#ff8a65; --code-bg:#0f1219; --code-text:#d8e4ff; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#171b24; --line:#2a3550; --ink:#9db8ff; --text:#e6e9f0; --muted:#98a2b8;
+  --margin:#ff8a65; --code-bg:#0f1219; --code-text:#d8e4ff; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--text);
+  font:17px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;
+  background-image:repeating-linear-gradient(transparent 0 33px,var(--line) 33px 34px);
+}
+main{
+  max-width:720px; margin:0 auto; padding:40px 20px 64px 56px; position:relative;
+  min-height:100vh;
+}
+main::before{ /* red margin line, like a notebook */
+  content:""; position:absolute; left:36px; top:0; bottom:0; width:2px; background:var(--margin); opacity:.7;
+}
+h1{font:400 52px/1.1 "Patrick Hand",cursive,system-ui; color:var(--ink); margin:0 0 4px}
+.sub{color:var(--muted); margin:0 0 28px}
+section{margin:0 0 34px}
+h2{font:400 28px/1.2 "Patrick Hand",cursive,system-ui; color:var(--ink); margin:0 0 6px}
+p{margin:0 0 10px; max-width:60ch}
+.cmd{
+  display:flex; align-items:center; gap:10px; margin:8px 0;
+  background:var(--code-bg); border-left:4px solid var(--ink); border-radius:4px; padding:6px 8px 6px 14px;
+}
+.cmd code{
+  flex:1; overflow-x:auto; white-space:nowrap;
+  font:500 15px/1.6 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace; color:var(--code-text);
+}
+.cmd button{
+  font:400 16px "Patrick Hand",system-ui,sans-serif; cursor:pointer;
+  background:var(--paper); color:var(--ink); border:1.5px solid var(--ink); border-radius:999px; padding:2px 14px;
+}
+.cmd button:hover{background:var(--ink); color:var(--paper)}
+button:focus-visible{outline:3px solid var(--margin); outline-offset:2px}
+.flow{display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; margin:0 0 34px}
+.flow span{font:400 20px "Patrick Hand",system-ui,sans-serif; color:var(--ink); border:1.5px solid var(--ink); border-radius:6px; padding:0 12px; background:var(--paper)}
+.flow i{font-style:normal; color:var(--muted)}
+.hint{color:var(--muted); font-size:15px}
+@media (max-width:520px){
+  main{padding-left:44px; padding-right:14px} main::before{left:28px}
+  h1{font-size:42px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Git notes</h1>
+  <p class="sub">The basic commands, in the order you use them.</p>
+
+  <div class="flow" aria-label="How a change travels">
+    <span>working folder</span><i>add</i><span>staging area</span><i>commit</i><span>local repo</span><i>push</i><span>remote repo</span>
+  </div>
+
+  <section>
+    <h2>Check the version</h2>
+    <p>Confirms Git is installed.</p>
+    <div class="cmd"><code>git --version</code><button type="button">Copy</button></div>
+  </section>
+
+  <section>
+    <h2>Go into a folder</h2>
+    <p>Use <b>cd</b> to move into the folder you want to work in.</p>
+    <div class="cmd"><code>cd folder-name</code><button type="button">Copy</button></div>
+  </section>
+
+  <section>
+    <h2>Configure Git</h2>
+    <p>Set your name and email once. Git stamps them on every commit.</p>
+    <div class="cmd"><code>git config --global user.name "My name"</code><button type="button">Copy</button></div>
+    <div class="cmd"><code>git config --global user.email "someone@email.com"</code><button type="button">Copy</button></div>
+    <p class="hint">See all your settings:</p>
+    <div class="cmd"><code>git config --list</code><button type="button">Copy</button></div>
+  </section>
+
+  <section>
+    <h2>Clone a repository</h2>
+    <p><b>clone</b> copies a repository onto your local machine.</p>
+    <div class="cmd"><code>git clone &lt;some-link&gt;</code><button type="button">Copy</button></div>
+  </section>
+
+  <section>
+    <h2>Check the status</h2>
+    <p><b>status</b> shows the state of your code: what changed and what is staged.</p>
+    <div class="cmd"><code>git status</code><button type="button">Copy</button></div>
+  </section>
+
+  <section>
+    <h2>Add a file</h2>
+    <p><b>add</b> moves new or changed files from your working directory to the Git staging area.</p>
+    <div class="cmd"><code>git add &lt;file-name&gt;</code><button type="button">Copy</button></div>
+  </section>
+
+  <section>
+    <h2>Commit</h2>
+    <p>A <b>commit</b> is the record of a change. Write a short message that says what you did.</p>
+    <div class="cmd"><code>git commit -m "some message"</code><button type="button">Copy</button></div>
+  </section>
+
+  <section>
+    <h2>Push</h2>
+    <p><b>push</b> uploads your local repo content to the remote repo.</p>
+    <div class="cmd"><code>git push origin main</code><button type="button">Copy</button></div>
+  </section>
+</main>
+
+<script>
+document.querySelectorAll('.cmd').forEach(function(box){
+  var btn = box.querySelector('button');
+  var code = box.querySelector('code');
+  btn.addEventListener('click', function(){
+    var text = code.textContent;
+    function done(){ btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = 'Copy'; }, 1500); }
+    function fallback(){
+      try {
+        var r = document.createRange(); r.selectNodeContents(code);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        document.execCommand('copy'); done();
+      } catch (e) { btn.textContent = 'Select it'; }
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+    } catch (e) { fallback(); }
+  });
+});
+</script>
+</body>
+</html>
